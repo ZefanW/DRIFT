@@ -1,0 +1,77 @@
+# DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution
+
+> DRIFT is a data selection method for LLM instruction tuning based on on-policy influence functions. Continuing SFT on the top 10% of a fully trained model's own SFT corpus, ranked by influence on the model's correctness-signed responses, beats the full-data checkpoint and every selection baseline evaluated.
+
+Authors: Zefan Wang, Lincheng Li, Tianyu Yu, Yuan Yao (Tsinghua University)
+
+- Project page: https://zefanw.github.io/DRIFT/
+- Paper: https://arxiv.org/abs/2606.18307
+- Code: https://github.com/ZefanW/DRIFT
+- Validation rollouts: https://huggingface.co/datasets/ZefanW/DRIFT-OLMo3-Validation-Rollouts
+- Lead author: https://zefanw.github.io/
+
+Earlier title (arXiv v1, June 2026): DRIFT: Refining Instruction Data via On-Policy Data Attribution
+
+## Results
+
+Accuracy (%) after continued SFT on 10% of each model's original SFT corpus. Full data is the checkpoint after its original SFT; every other row continues from it. All averages eight benchmarks; Add. averages the four never used for attribution.
+
+| Method | Olmo3 All | Olmo3 Add. | OpenR1 All | OpenR1 Add. |
+| --- | --- | --- | --- | --- |
+| Full data | 39.17 | 25.49 | 57.23 | 46.24 |
+| Random | 39.04 | 25.21 | 57.40 | 46.65 |
+| DSIR | 34.37 | 22.76 | 56.24 | 45.43 |
+| QuRating | 39.26 | 25.71 | 57.78 | 47.05 |
+| BM25 | 39.54 | 25.92 | 57.32 | 46.54 |
+| LESS | 37.63 | 23.96 | 57.28 | 46.44 |
+| RDS | 39.08 | 25.50 | 57.63 | 46.91 |
+| IF (GraSS) | 38.66 | 24.80 | 57.85 | 47.69 |
+| DRIFT | 40.14 | 26.51 | 58.66 | 48.73 |
+
+## Frequently asked questions
+
+### What is DRIFT?
+
+DRIFT is a data selection method for LLM instruction tuning based on on-policy influence functions. It starts from a model that has already finished SFT on its full corpus, ranks that corpus by influence on the model's own correctness-signed responses, and continues SFT on the top 10%. On Olmo3-7B-Instruct-SFT and OpenR1-Distill-7B, this beats both the full-data checkpoint and every selection baseline evaluated, on both benchmark averages.
+
+### How does DRIFT select data?
+
+DRIFT works in four steps. It samples several responses from the checkpoint for each validation query and verifies them. It takes each response's gradient over its assistant tokens, compresses it with a GraSS sparse projection, and averages within each validation task, weighting correct responses +1 and incorrect ones −1. It scores every corpus example against these task centroids, removes the trend that ties scores to gradient norm, and sums over tasks. Training then continues on the top 10%.
+
+### Can data selection beat training on the full dataset?
+
+In the DRIFT experiments, yes. Continuing SFT on the 10% that DRIFT selects raises the eight-benchmark average from 39.17 to 40.14 on Olmo3-7B-Instruct-SFT and from 57.23 to 58.66 on OpenR1-Distill-7B. Continuing on a random 10% gives 39.04 and 57.40, close to the full-data checkpoints.
+
+### How is DRIFT different from LESS and other influence-based selection?
+
+Influence functions are a local approximation, most reliable when the validation target is close to the current parameters. DRIFT therefore attributes on the model's own sampled responses, signed by correctness, instead of external reference answers, and removes the gradient-norm trend from the scores. On the Olmo3 eight-benchmark average, LESS scores 37.63 and influence functions with GraSS 38.66, against 40.14 for DRIFT.
+
+### Which models and benchmarks is DRIFT evaluated on?
+
+DRIFT is evaluated on Olmo3-7B-Instruct-SFT and OpenR1-Distill-7B across eight benchmarks. Validation queries come from four of them: BBH, MBPP+, MATH and MMLU-Pro. The other four, ZebraLogic, LiveCodeBench, OlympiadBench and GPQA Diamond, are never used for attribution. Olmo3 numbers are means over three runs.
+
+### What does DRIFT release?
+
+The DRIFT release has the selection pipeline, training recipe and evaluation harness under the MIT License; the 192,453 conversations selected for Olmo3 from about 2M candidates, as an index that rebuilds the training file from the public corpus; 8,220 validation queries with 263,040 sampled responses and correctness labels on Hugging Face; and the records of 57 continued-SFT runs.
+
+### How do I run DRIFT on my own model?
+
+DRIFT works for any checkpoint that has finished SFT, given its training corpus and validation queries with verifiers. Copy configs/olmo3.json, set the model and revision, and run scripts/run_method.py; the selected subset is ready for scripts/continue_sft.py. Reproducing the paper needs Linux, Python 3.12 and NVIDIA GPUs, and the paper trained on eight 80 GB GPUs. The README has the commands.
+
+### Was DRIFT published under another title?
+
+Yes. The first arXiv version of DRIFT (June 2026) was titled “DRIFT: Refining Instruction Data via On-Policy Data Attribution.” The current title, “DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution,” comes from arXiv v2 (September 2026). Both refer to arXiv:2606.18307.
+
+## Citation
+
+```bibtex
+@misc{wang2026drift,
+  title         = {{DRIFT}: Data Selection for {LLM} Instruction Tuning via On-Policy Attribution},
+  author        = {Wang, Zefan and Li, Lincheng and Yu, Tianyu and Yao, Yuan},
+  year          = {2026},
+  eprint        = {2606.18307},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2606.18307}
+}
+```
