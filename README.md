@@ -159,6 +159,26 @@ Recomputing the Olmo3 selection with this code gives a different subset from the
 
 `drift demo --output runs/demo` runs the scoring stage on synthetic features on CPU, and `python -m pytest` runs the test suite. Both need only `pip install -e '.[dev]'`.
 
+## FAQ
+
+### Can data selection beat training on the full dataset?
+
+In our experiments, yes. Continuing SFT on the 10% that DRIFT selects raises the eight-benchmark average from 39.17 to 40.14 on Olmo3-7B-Instruct-SFT and from 57.23 to 58.66 on OpenR1-Distill-7B. A random 10% gives 39.04 and 57.40, close to the full-data checkpoints.
+
+### How is DRIFT different from LESS and other influence-based selection?
+
+Influence functions are most reliable when the validation target is close to the current parameters, so DRIFT attributes on the model's own sampled responses, signed by correctness, instead of external reference answers, and removes the gradient-norm trend from the scores. On the Olmo3 average, LESS scores 37.63 and IF (GraSS) 38.66, against 40.14 for DRIFT.
+
+### Which benchmarks are held out from attribution?
+
+Validation queries come from BBH, MBPP+, MATH and MMLU-Pro. ZebraLogic, LiveCodeBench, OlympiadBench and GPQA Diamond are never used for attribution, and their average is the **Add.** column.
+
+### Was DRIFT published under another title?
+
+The first arXiv version (June 2026) was titled *DRIFT: Refining Instruction Data via On-Policy Data Attribution*. Both titles refer to arXiv:2606.18307.
+
+More answers are on the [project page](https://zefanw.github.io/DRIFT/#faq).
+
 ## Citation
 
 ```bibtex
