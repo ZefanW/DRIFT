@@ -3,33 +3,302 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRIFT</title>
+<title>DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution</title>
 <meta name="description" content="DRIFT is a data selection method for LLM instruction tuning. It ranks a fully-trained model's own SFT corpus with on-policy influence functions and lifts the model above its full-data checkpoint.">
 <meta name="keywords" content="data selection, instruction tuning, supervised fine-tuning, influence functions, data attribution, on-policy, LLM">
 <meta name="citation_title" content="DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution">
 <meta name="citation_publication_date" content="2026/06/16">
 <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2606.18307">
 <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.18307">
+<meta name="citation_author" content="Zefan Wang">
+<meta name="citation_author" content="Lincheng Li">
+<meta name="citation_author" content="Tianyu Yu">
+<meta name="citation_author" content="Yuan Yao">
+<meta name="citation_doi" content="10.48550/arXiv.2606.18307">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="alternate" type="text/markdown" title="DRIFT for language models" href="https://zefanw.github.io/DRIFT/llms.txt">
 <link rel="canonical" href="https://zefanw.github.io/DRIFT/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23c2603c%27/%3E%3Cpath d=%27M10 8h6a8 8 0 0 1 0 16h-6z%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%273%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://zefanw.github.io/DRIFT/">
 <meta property="og:title" content="DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution">
 <meta property="og:description" content="Data selection that raises the ceiling of a fully-trained LLM, using influence functions anchored on the model's own responses.">
+<meta property="og:image" content="https://zefanw.github.io/DRIFT/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DRIFT: title and pipeline overview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution">
+<meta name="twitter:description" content="Data selection that raises the ceiling of a fully-trained LLM, using influence functions anchored on the model's own responses.">
+<meta name="twitter:image" content="https://zefanw.github.io/DRIFT/og.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "headline": "DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution",
-  "description": "Data selection for instruction tuning is usually studied for efficiency. DRIFT asks whether selection can raise the performance ceiling of a model that has already finished SFT on its full corpus. It ranks that corpus with influence functions anchored on the model's own correctness-weighted responses and continues training on the top-ranked subset.",
-  "datePublished": "2026-06-16",
-  "dateModified": "2026-09-26",
-  "url": "https://arxiv.org/abs/2606.18307",
-  "sameAs": ["https://arxiv.org/abs/2606.18307", "https://doi.org/10.48550/arXiv.2606.18307"],
-  "identifier": "arXiv:2606.18307",
-  "codeRepository": "https://github.com/ZefanW/DRIFT",
-  "sourceOrganization": {"@type": "CollegeOrUniversity", "name": "Tsinghua University"},
-  "keywords": ["data selection", "instruction tuning", "supervised fine-tuning", "influence functions", "data attribution", "on-policy", "large language models"]
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://zefanw.github.io/DRIFT/",
+      "url": "https://zefanw.github.io/DRIFT/",
+      "name": "DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution",
+      "inLanguage": "en",
+      "mainEntity": {
+        "@id": "https://zefanw.github.io/DRIFT/#paper"
+      },
+      "primaryImageOfPage": "https://zefanw.github.io/DRIFT/og.png"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://zefanw.github.io/DRIFT/#paper",
+      "headline": "DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution",
+      "name": "DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution",
+      "alternateName": [
+        "DRIFT",
+        "DRIFT: Refining Instruction Data via On-Policy Data Attribution"
+      ],
+      "abstract": "DRIFT is a data selection method for LLM instruction tuning based on on-policy influence functions. DRIFT starts from a model that has finished SFT on its full corpus. It samples the model's own responses to validation queries, signs them by correctness, and ranks the original corpus by its influence on those responses. Training then continues on the top 10%. Influence functions are a local approximation, and the model's own responses make much closer targets than external reference answers.",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Zefan Wang",
+          "@id": "https://zefanw.github.io/#person",
+          "url": "https://zefanw.github.io/",
+          "alternateName": "王泽凡"
+        },
+        {
+          "@type": "Person",
+          "name": "Lincheng Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Tianyu Yu"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuan Yao"
+        }
+      ],
+      "sourceOrganization": {
+        "@type": "CollegeOrUniversity",
+        "name": "Tsinghua University",
+        "sameAs": "https://en.wikipedia.org/wiki/Tsinghua_University"
+      },
+      "datePublished": "2026-06-16",
+      "dateModified": "2026-09-26",
+      "inLanguage": "en",
+      "url": "https://zefanw.github.io/DRIFT/",
+      "mainEntityOfPage": {
+        "@id": "https://zefanw.github.io/DRIFT/"
+      },
+      "sameAs": [
+        "https://arxiv.org/abs/2606.18307",
+        "https://doi.org/10.48550/arXiv.2606.18307"
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "arXiv",
+          "value": "2606.18307"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "DOI",
+          "value": "10.48550/arXiv.2606.18307"
+        }
+      ],
+      "image": "https://zefanw.github.io/DRIFT/og.png",
+      "keywords": [
+        "data selection",
+        "instruction tuning",
+        "supervised fine-tuning",
+        "influence functions",
+        "data attribution",
+        "on-policy",
+        "large language models"
+      ],
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Data selection for instruction tuning"
+        },
+        {
+          "@type": "Thing",
+          "name": "Influence functions"
+        }
+      ],
+      "mentions": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Olmo3-7B-Instruct-SFT",
+          "author": {
+            "@type": "Organization",
+            "name": "Allen Institute for AI"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "OpenR1-Distill-7B"
+        },
+        {
+          "@type": "Thing",
+          "name": "LESS"
+        },
+        {
+          "@type": "Thing",
+          "name": "GraSS"
+        }
+      ],
+      "workExample": [
+        {
+          "@id": "https://github.com/ZefanW/DRIFT"
+        },
+        {
+          "@id": "https://huggingface.co/datasets/ZefanW/DRIFT-OLMo3-Validation-Rollouts"
+        }
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/ZefanW/DRIFT",
+      "name": "DRIFT",
+      "url": "https://github.com/ZefanW/DRIFT",
+      "codeRepository": "https://github.com/ZefanW/DRIFT",
+      "description": "Selection pipeline, training recipe and evaluation harness for DRIFT, with the selected Olmo3 subset and per-run results.",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "0.1.0",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Zefan Wang",
+          "@id": "https://zefanw.github.io/#person",
+          "url": "https://zefanw.github.io/",
+          "alternateName": "王泽凡"
+        },
+        {
+          "@type": "Person",
+          "name": "Lincheng Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Tianyu Yu"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuan Yao"
+        }
+      ],
+      "citation": {
+        "@id": "https://zefanw.github.io/DRIFT/#paper"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://huggingface.co/datasets/ZefanW/DRIFT-OLMo3-Validation-Rollouts",
+      "name": "DRIFT-OLMo3-Validation-Rollouts",
+      "url": "https://huggingface.co/datasets/ZefanW/DRIFT-OLMo3-Validation-Rollouts",
+      "description": "8,220 validation queries and 263,040 responses sampled from Olmo3-7B-Instruct-SFT, each with a correctness label, used by DRIFT to build signed validation centroids.",
+      "creator": [
+        {
+          "@type": "Person",
+          "name": "Zefan Wang",
+          "@id": "https://zefanw.github.io/#person",
+          "url": "https://zefanw.github.io/",
+          "alternateName": "王泽凡"
+        },
+        {
+          "@type": "Person",
+          "name": "Lincheng Li"
+        },
+        {
+          "@type": "Person",
+          "name": "Tianyu Yu"
+        },
+        {
+          "@type": "Person",
+          "name": "Yuan Yao"
+        }
+      ],
+      "isAccessibleForFree": true,
+      "citation": {
+        "@id": "https://zefanw.github.io/DRIFT/#paper"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://zefanw.github.io/DRIFT/#faq",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://zefanw.github.io/DRIFT/"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is DRIFT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DRIFT is a data selection method for LLM instruction tuning based on on-policy influence functions. It starts from a model that has already finished SFT on its full corpus, ranks that corpus by influence on the model's own correctness-signed responses, and continues SFT on the top 10%. On Olmo3-7B-Instruct-SFT and OpenR1-Distill-7B, this beats both the full-data checkpoint and every selection baseline evaluated, on both benchmark averages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does DRIFT select data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DRIFT works in four steps. It samples several responses from the checkpoint for each validation query and verifies them. It takes each response's gradient over its assistant tokens, compresses it with a GraSS sparse projection, and averages within each validation task, weighting correct responses +1 and incorrect ones −1. It scores every corpus example against these task centroids, removes the trend that ties scores to gradient norm, and sums over tasks. Training then continues on the top 10%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can data selection beat training on the full dataset?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the DRIFT experiments, yes. Continuing SFT on the 10% that DRIFT selects raises the eight-benchmark average from 39.17 to 40.14 on Olmo3-7B-Instruct-SFT and from 57.23 to 58.66 on OpenR1-Distill-7B. Continuing on a random 10% gives 39.04 and 57.40, close to the full-data checkpoints."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is DRIFT different from LESS and other influence-based selection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Influence functions are a local approximation, most reliable when the validation target is close to the current parameters. DRIFT therefore attributes on the model's own sampled responses, signed by correctness, instead of external reference answers, and removes the gradient-norm trend from the scores. On the Olmo3 eight-benchmark average, LESS scores 37.63 and influence functions with GraSS 38.66, against 40.14 for DRIFT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which models and benchmarks is DRIFT evaluated on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DRIFT is evaluated on Olmo3-7B-Instruct-SFT and OpenR1-Distill-7B across eight benchmarks. Validation queries come from four of them: BBH, MBPP+, MATH and MMLU-Pro. The other four, ZebraLogic, LiveCodeBench, OlympiadBench and GPQA Diamond, are never used for attribution. Olmo3 numbers are means over three runs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does DRIFT release?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The DRIFT release has the selection pipeline, training recipe and evaluation harness under the MIT License; the 192,453 conversations selected for Olmo3 from about 2M candidates, as an index that rebuilds the training file from the public corpus; 8,220 validation queries with 263,040 sampled responses and correctness labels on Hugging Face; and the records of 57 continued-SFT runs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I run DRIFT on my own model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DRIFT works for any checkpoint that has finished SFT, given its training corpus and validation queries with verifiers. Copy configs/olmo3.json, set the model and revision, and run scripts/run_method.py; the selected subset is ready for scripts/continue_sft.py. Reproducing the paper needs Linux, Python 3.12 and NVIDIA GPUs, and the paper trained on eight 80 GB GPUs. The README has the commands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was DRIFT published under another title?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The first arXiv version of DRIFT (June 2026) was titled “DRIFT: Refining Instruction Data via On-Policy Data Attribution.” The current title, “DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution,” comes from arXiv v2 (September 2026). Both refer to arXiv:2606.18307."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <style>
@@ -93,6 +362,7 @@ tr.drift td small{color:var(--clay);font-weight:500}
 .rel span{color:var(--ink-2)}
 @media (max-width:560px){.rel li{grid-template-columns:minmax(0,1fr)}}
 footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:13px;color:var(--ink-3)}
+.authors{margin-top:14px;font-size:15.5px}#faq .qa{margin-top:22px;max-width:44em}#faq h3{margin:0 0 6px;font-size:17px;line-height:1.35;font-weight:650;letter-spacing:-.01em}#faq .qa p{color:var(--ink-2);font-size:15.5px}#faq code{font:400 14px var(--f-mono)}
 </style>
 </head>
 <body>
@@ -100,6 +370,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);display
   <header>
     <h1>DRIFT</h1>
     <p class="sub">Data Selection for LLM Instruction Tuning via On-Policy Attribution</p>
+    <p class="authors"><a href="https://zefanw.github.io/">Zefan Wang</a>, Lincheng Li, Tianyu Yu, Yuan Yao</p>
     <p class="aff">Tsinghua University</p>
     <nav class="links" aria-label="Links">
       <a href="https://arxiv.org/abs/2606.18307">Paper</a>
@@ -111,7 +382,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);display
 
   <main>
     <p class="lede">Data selection is usually studied for efficiency. DRIFT asks whether it can also <b>raise the ceiling</b> and produce a better model than training on all of the data.</p>
-    <p class="body">DRIFT starts from a model that has finished SFT on its full corpus. It samples the model's own responses to validation queries, signs them by correctness, and ranks the original corpus by its influence on those responses. Training then continues on the top 10%. Influence functions are a local approximation, and the model's own responses make much closer targets than external reference answers.</p>
+    <p class="body">DRIFT is a data selection method for LLM instruction tuning based on on-policy influence functions. DRIFT starts from a model that has finished SFT on its full corpus. It samples the model's own responses to validation queries, signs them by correctness, and ranks the original corpus by its influence on those responses. Training then continues on the top 10%. Influence functions are a local approximation, and the model's own responses make much closer targets than external reference answers.</p>
 
     <figure>
       <div class="fig">
@@ -157,7 +428,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);display
 
     <section id="results">
       <h2>Results</h2>
-      <p class="note">Accuracy (%) after continued SFT on 10% of each model's original SFT corpus. Small numbers give the change from the full-data checkpoint.</p>
+      <p class="note">On both models, continuing SFT on the 10% that DRIFT selects beats the full-data checkpoint and every selection baseline on both averages. Accuracy (%) after continued SFT on 10% of each model's original SFT corpus. Small numbers give the change from the full-data checkpoint.</p>
       <div class="tbl">
       <table>
         <thead>
@@ -188,6 +459,42 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);display
         <li><a href="https://huggingface.co/datasets/ZefanW/DRIFT-OLMo3-Validation-Rollouts">Validation rollouts</a><span>8,220 queries and 263,040 sampled responses with correctness labels</span></li>
         <li><a href="https://github.com/ZefanW/DRIFT/tree/main/results">Per-run results</a><span>57 continued-SFT runs behind the main table and the ablations</span></li>
       </ul>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="qa" id="faq-what">
+        <h3>What is DRIFT?</h3>
+        <p>DRIFT is a data selection method for LLM instruction tuning based on on-policy influence functions. It starts from a model that has already finished SFT on its full corpus, ranks that corpus by influence on the model's own correctness-signed responses, and continues SFT on the top 10%. On Olmo3-7B-Instruct-SFT and OpenR1-Distill-7B, this beats both the full-data checkpoint and every selection baseline evaluated, on both benchmark averages.</p>
+      </div>
+      <div class="qa" id="faq-how">
+        <h3>How does DRIFT select data?</h3>
+        <p>DRIFT works in four steps. It samples several responses from the checkpoint for each validation query and verifies them. It takes each response's gradient over its assistant tokens, compresses it with a GraSS sparse projection, and averages within each validation task, weighting correct responses +1 and incorrect ones −1. It scores every corpus example against these task centroids, removes the trend that ties scores to gradient norm, and sums over tasks. Training then continues on the top 10%.</p>
+      </div>
+      <div class="qa" id="faq-full-data">
+        <h3>Can data selection beat training on the full dataset?</h3>
+        <p>In the DRIFT experiments, yes. Continuing SFT on the 10% that DRIFT selects raises the eight-benchmark average from 39.17 to 40.14 on Olmo3-7B-Instruct-SFT and from 57.23 to 58.66 on OpenR1-Distill-7B. Continuing on a random 10% gives 39.04 and 57.40, close to the full-data checkpoints.</p>
+      </div>
+      <div class="qa" id="faq-less">
+        <h3>How is DRIFT different from LESS and other influence-based selection?</h3>
+        <p>Influence functions are a local approximation, most reliable when the validation target is close to the current parameters. DRIFT therefore attributes on the model's own sampled responses, signed by correctness, instead of external reference answers, and removes the gradient-norm trend from the scores. On the Olmo3 eight-benchmark average, LESS scores 37.63 and influence functions with GraSS 38.66, against 40.14 for DRIFT.</p>
+      </div>
+      <div class="qa" id="faq-eval">
+        <h3>Which models and benchmarks is DRIFT evaluated on?</h3>
+        <p>DRIFT is evaluated on Olmo3-7B-Instruct-SFT and OpenR1-Distill-7B across eight benchmarks. Validation queries come from four of them: BBH, MBPP+, MATH and MMLU-Pro. The other four, ZebraLogic, LiveCodeBench, OlympiadBench and GPQA Diamond, are never used for attribution. Olmo3 numbers are means over three runs.</p>
+      </div>
+      <div class="qa" id="faq-release">
+        <h3>What does DRIFT release?</h3>
+        <p>The DRIFT release has the selection pipeline, training recipe and evaluation harness under the MIT License; the 192,453 conversations selected for Olmo3 from about 2M candidates, as an index that rebuilds the training file from the public corpus; 8,220 validation queries with 263,040 sampled responses and correctness labels on Hugging Face; and the records of 57 continued-SFT runs.</p>
+      </div>
+      <div class="qa" id="faq-run">
+        <h3>How do I run DRIFT on my own model?</h3>
+        <p>DRIFT works for any checkpoint that has finished SFT, given its training corpus and validation queries with verifiers. Copy <code>configs/olmo3.json</code>, set the model and revision, and run <code>scripts/run_method.py</code>; the selected subset is ready for <code>scripts/continue_sft.py</code>. Reproducing the paper needs Linux, Python 3.12 and NVIDIA GPUs, and the paper trained on eight 80 GB GPUs. <a href="https://github.com/ZefanW/DRIFT#run-drift-on-your-own-data">The README</a> has the commands.</p>
+      </div>
+      <div class="qa" id="faq-title">
+        <h3>Was DRIFT published under another title?</h3>
+        <p>Yes. The first arXiv version of DRIFT (June 2026) was titled “DRIFT: Refining Instruction Data via On-Policy Data Attribution.” The current title, “DRIFT: Data Selection for LLM Instruction Tuning via On-Policy Attribution,” comes from arXiv v2 (September 2026). Both refer to arXiv:2606.18307.</p>
+      </div>
     </section>
   </main>
 
